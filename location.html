@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Us — Gathering of Eagles Church</title>
+  <meta name="description" content="Find the Gathering of Eagles Church in Ngamiland South District, Botswana. Get directions directly to our location." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C97A;
+      --gold-dim:    rgba(201, 168, 76, 0.18);
+      --bg:          #0D0D12;
+      --surface:     #13131C;
+      --surface-2:   #1C1C2A;
+      --border:      rgba(201, 168, 76, 0.2);
+      --text:        #F0EDE6;
+      --text-muted:  #8A8478;
+      --navy:        #0A0F1E;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ─── TOP HEADER ─── */
+    header {
+      text-align: center;
+      padding: 48px 24px 32px;
+      position: relative;
+    }
+
+    .cross-icon {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 14px;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px rgba(201,168,76,0.6));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    .church-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 60%, #a07c28 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 24px auto 0;
+    }
+
+    /* ─── LOCATION CARD ─── */
+    .location-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    .info-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px 16px 0 0;
+      padding: 18px 24px;
+    }
+
+    .info-bar .pin-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .info-bar .address {
+      flex: 1;
+    }
+
+    .info-bar .address strong {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .info-bar .address span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .coords-pill {
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-family: monospace;
+      color: var(--gold-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ─── MAP ─── */
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      overflow: hidden;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Elegant overlay gradient at the bottom of the map */
+    .map-wrapper::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, rgba(13,13,18,0.7));
+      pointer-events: none;
+    }
+
+    /* ─── DIRECTIONS BUTTON AREA ─── */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      padding: 20px 24px;
+    }
+
+    .action-bar p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .btn-directions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-directions:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.55);
+      filter: brightness(1.08);
+    }
+
+    .btn-directions:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-directions .arrow-icon {
+      font-size: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-directions:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    /* ─── HOW TO GET THERE ─── */
+    .how-section {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .how-section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(201,168,76,0.5);
+      background: var(--surface-2);
+    }
+
+    .step-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-dim);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .step-num span {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .step-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .map-wrapper {
+        height: 320px;
+      }
+
+      .info-bar {
+        flex-wrap: wrap;
+      }
+
+      .coords-pill {
+        font-size: 0.72rem;
+      }
+
+      .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .btn-directions {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER ─── -->
+  <header>
+    <span class="cross-icon">✝️</span>
+    <h1 class="church-name">Gathering of Eagles</h1>
+    <p class="tagline">Ngamiland South District &bull; Botswana</p>
+    <div class="divider"></div>
+  </header>
+
+  <!-- ─── MAP SECTION ─── -->
+  <section class="location-section">
+
+    <!-- Address Info Bar -->
+    <div class="info-bar">
+      <span class="pin-icon">📍</span>
+      <div class="address">
+        <strong>Gathering of Eagles Church</strong>
+        <span>Ngamiland South District, Botswana</span>
+      </div>
+      <div class="coords-pill">-20.0054°, 23.4535°</div>
+    </div>
+
+    <!-- Embedded Google Map pinned to exact coordinates -->
+    <div class="map-wrapper">
+      <iframe
+        id="church-map"
+        title="Gathering of Eagles Church Location"
+        src="https://www.google.com/maps?q=-20.005448,23.453461&z=16&output=embed"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- Action Bar with Directions Button -->
+    <div class="action-bar">
+      <p>
+        Tap the button to open Google Maps navigation<br />
+        from <strong>your current location</strong> to the church.
+      </p>
+      <a
+        id="directions-btn"
+        class="btn-directions"
+        href="https://www.google.com/maps/dir/?api=1&destination=-20.005448,23.453461&travelmode=driving"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Get directions to Gathering of Eagles Church"
+      >
+        🧭 Get Directions
+        <span class="arrow-icon">→</span>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- ─── HOW TO GET THERE ─── -->
+  <section class="how-section">
+    <h2>🦅 How to Get Here</h2>
+    <div class="steps-grid">
+
+      <div class="step-card">
+        <div class="step-num"><span>01</span></div>
+        <h3>Open the Map</h3>
+        <p>The pin above shows our exact location. Tap the map to explore the area around the church.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num"><span>02</span></div>
+        <h3>Tap Get Directions</h3>
+        <p>Click the gold button below the map. It will open Google Maps and automatically route you from where you are.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num"><span>03</span></div>
+        <h3>Follow the Route</h3>
+        <p>Google Maps will give you turn-by-turn voice navigation all the way to our doors. Welcome home!</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <p>Gathering of Eagles Church &bull; Ngamiland South District, Botswana</p>
+    <p style="margin-top:8px;">
+      Coordinates: <a href="https://www.google.com/maps?q=-20.005448,23.453461" target="_blank" rel="noopener">-20.005448, 23.453461</a>
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gathering of Eagles Church — Botswana</title>
+  <meta name="description" content="Gathering of Eagles Church — Where There Is a Body Eagles Gather. Maun and Gaborone branches, Botswana. Led by Seer Mandla Livelong." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C97A;
+      --gold-dim:    rgba(201,168,76,0.15);
+      --crimson:     #8B1A1A;
+      --crimson-light:#C0392B;
+      --bg:          #080810;
+      --surface:     #10101A;
+      --surface-2:   #181826;
+      --border:      rgba(201,168,76,0.18);
+      --text:        #F0EDE6;
+      --text-muted:  #8A8478;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(8,8,16,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+    .nav-logo img { width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
+    .nav-logo span {
+      font-family:'Cinzel',serif; font-size:0.95rem; font-weight:700;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      line-height:1.2;
+    }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a {
+      color:var(--text-muted); text-decoration:none; font-size:0.88rem;
+      font-weight:500; letter-spacing:0.08em; text-transform:uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color:#0a0a0a; font-weight:700; font-size:0.85rem;
+      padding:10px 22px; border-radius:8px; text-decoration:none;
+      letter-spacing:0.06em; transition: filter 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { filter:brightness(1.1); transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--gold); border-radius:2px; transition:0.3s; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position:relative; min-height:100vh;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding: 120px 24px 80px; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background: url('1773520633159.jpg') center/cover no-repeat;
+      filter: brightness(0.2) saturate(0.6);
+      transform: scale(1.05);
+      animation: slowzoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes slowzoom { from { transform:scale(1.05); } to { transform:scale(1.12); } }
+    .hero-overlay {
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse at 50% 60%, rgba(201,168,76,0.08) 0%, transparent 70%),
+                  linear-gradient(to bottom, rgba(8,8,16,0.3) 0%, rgba(8,8,16,0.7) 100%);
+    }
+    .hero-content { position:relative; z-index:1; max-width:860px; }
+    .hero-badge {
+      display:inline-block; background:var(--gold-dim); border:1px solid var(--border);
+      border-radius:999px; padding:6px 20px; font-size:0.78rem; font-weight:600;
+      letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-light);
+      margin-bottom:28px; animation: fadeup 0.9s ease both;
+    }
+    .hero-logo {
+      width:130px; height:130px; border-radius:50%; object-fit:cover;
+      border:3px solid var(--gold); margin-bottom:28px;
+      box-shadow: 0 0 60px rgba(201,168,76,0.35);
+      animation: fadeup 0.9s 0.1s ease both;
+    }
+    .hero h1 {
+      font-family:'Cinzel',serif; font-size:clamp(2.4rem,7vw,5rem); font-weight:900;
+      line-height:1.1; letter-spacing:0.03em;
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 50%, var(--gold) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      animation: fadeup 0.9s 0.2s ease both;
+    }
+    .hero-tagline {
+      margin-top:20px; font-size:clamp(0.95rem,2vw,1.2rem);
+      color:var(--text-muted); font-weight:300; letter-spacing:0.08em;
+      font-style:italic; animation: fadeup 0.9s 0.3s ease both;
+    }
+    .hero-verse {
+      margin-top:12px; font-size:0.82rem; color:var(--gold);
+      letter-spacing:0.14em; text-transform:uppercase; font-weight:600;
+      animation: fadeup 0.9s 0.4s ease both;
+    }
+    .hero-divider {
+      width:100px; height:2px; margin:32px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: fadeup 0.9s 0.45s ease both;
+    }
+    .hero-theme {
+      font-family:'Cinzel',serif; font-size:clamp(0.9rem,2vw,1.05rem);
+      color:var(--text-muted); letter-spacing:0.12em; text-transform:uppercase;
+      animation: fadeup 0.9s 0.5s ease both;
+    }
+    .hero-theme strong { color:var(--crimson-light); font-weight:700; }
+    .hero-btns {
+      display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+      margin-top:40px; animation: fadeup 0.9s 0.6s ease both;
+    }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:10px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color:#0a0a0a; font-weight:700; font-size:0.95rem;
+      padding:16px 36px; border-radius:12px; text-decoration:none;
+      letter-spacing:0.06em; box-shadow:0 4px 30px rgba(201,168,76,0.4);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 40px rgba(201,168,76,0.55); filter:brightness(1.08); }
+    .btn-ghost {
+      display:inline-flex; align-items:center; gap:10px;
+      background:transparent; border:1px solid var(--border); color:var(--text);
+      font-size:0.95rem; padding:16px 36px; border-radius:12px; text-decoration:none;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-3px); }
+    @keyframes fadeup { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ─── SCROLL INDICATOR ─── */
+    .scroll-hint {
+      position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:var(--text-muted); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint::after { content:''; display:block; width:2px; height:40px; background:linear-gradient(to bottom, var(--gold), transparent); border-radius:2px; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 100px 24px; }
+    .section-label {
+      font-size:0.75rem; letter-spacing:0.22em; text-transform:uppercase;
+      color:var(--gold); font-weight:600; margin-bottom:14px;
+    }
+    .section-title {
+      font-family:'Cinzel',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:700;
+      line-height:1.2; margin-bottom:20px;
+    }
+    .section-divider {
+      width:70px; height:2px;
+      background:linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom:48px; border-radius:2px;
+    }
+    .container { max-width:1100px; margin:0 auto; }
+
+    /* ─── THEME BANNER ─── */
+    .theme-banner {
+      background: url('1773519706652.jpg') center/cover no-repeat;
+      position:relative; padding:80px 24px;
+    }
+    .theme-banner-overlay {
+      position:absolute; inset:0;
+      background: linear-gradient(135deg, rgba(8,8,16,0.9) 0%, rgba(139,26,26,0.6) 100%);
+    }
+    .theme-inner { position:relative; z-index:1; max-width:900px; margin:0 auto; text-align:center; }
+    .theme-year { font-family:'Cinzel',serif; font-size:clamp(3rem,10vw,7rem); font-weight:900; color:rgba(201,168,76,0.18); line-height:1; }
+    .theme-title { font-family:'Cinzel',serif; font-size:clamp(1.5rem,4vw,2.8rem); font-weight:700; color:#fff; line-height:1.2; margin-top:-20px; }
+    .theme-title span { color:var(--crimson-light); }
+    .theme-sub { margin-top:16px; color:var(--text-muted); letter-spacing:0.1em; font-size:0.9rem; text-transform:uppercase; }
+
+    /* ─── ABOUT ─── */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .about-img-stack { position:relative; }
+    .about-img-main { width:100%; border-radius:20px; object-fit:cover; height:480px; border:1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .about-img-accent { position:absolute; bottom:-24px; right:-24px; width:55%; border-radius:16px; object-fit:cover; height:240px; border:3px solid var(--bg); box-shadow:0 12px 40px rgba(0,0,0,0.6); }
+    .about-text p { color:var(--text-muted); line-height:1.8; margin-bottom:20px; font-size:1.02rem; }
+    .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:36px; }
+    .stat-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:14px;
+      padding:20px; text-align:center; transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color:rgba(201,168,76,0.45); }
+    .stat-card .num { font-family:'Cinzel',serif; font-size:2rem; font-weight:700; background:linear-gradient(135deg,var(--gold-light),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .stat-card p { font-size:0.8rem; color:var(--text-muted); margin-top:4px; text-transform:uppercase; letter-spacing:0.1em; }
+
+    /* ─── LEADERSHIP ─── */
+    .leaders-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:32px; }
+    .leader-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:20px;
+      overflow:hidden; position:relative; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .leader-card:hover { transform:translateY(-6px); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+    .leader-img { width:100%; height:320px; object-fit:cover; object-position:top; }
+    .leader-info { padding:28px; }
+    .leader-role { font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:8px; }
+    .leader-name { font-family:'Cinzel',serif; font-size:1.5rem; font-weight:700; margin-bottom:12px; }
+    .leader-desc { color:var(--text-muted); line-height:1.7; font-size:0.9rem; }
+    .leader-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--gold), var(--crimson-light));
+    }
+
+    /* ─── SERVICES ─── */
+    .services-bg { background:var(--surface); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+    .service-card {
+      background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:32px 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover { border-color:rgba(201,168,76,0.4); transform:translateY(-4px); }
+    .service-icon { font-size:2.2rem; margin-bottom:18px; display:block; }
+    .service-name { font-family:'Cinzel',serif; font-size:1.1rem; font-weight:700; margin-bottom:10px; }
+    .service-time { color:var(--gold); font-size:0.9rem; font-weight:600; margin-bottom:8px; }
+    .service-desc { color:var(--text-muted); font-size:0.87rem; line-height:1.7; }
+
+    /* ─── GALLERY ─── */
+    .gallery-grid {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap:12px;
+    }
+    .gallery-item { overflow:hidden; border-radius:14px; position:relative; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; display:block; }
+    .gallery-item:hover img { transform:scale(1.06); }
+    .gallery-item.tall { grid-row:span 2; }
+    .gallery-item img { min-height:220px; }
+    .gallery-item.tall img { min-height:100%; }
+    .gallery-overlay {
+      position:absolute; inset:0; background:rgba(8,8,16,0);
+      transition:background 0.3s; display:flex; align-items:flex-end; padding:16px;
+    }
+    .gallery-item:hover .gallery-overlay { background:rgba(8,8,16,0.4); }
+    .gallery-caption { color:#fff; font-size:0.78rem; opacity:0; transform:translateY(8px); transition:0.3s; letter-spacing:0.08em; }
+    .gallery-item:hover .gallery-caption { opacity:1; transform:translateY(0); }
+
+    /* ─── EVENTS ─── */
+    .events-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+    .event-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:16px;
+      overflow:hidden; display:flex; flex-direction:column;
+    }
+    .event-img { width:100%; height:220px; object-fit:cover; display:block; }
+    .event-body { padding:24px; flex:1; display:flex; flex-direction:column; }
+    .event-date { font-size:0.8rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; font-weight:600; margin-bottom:10px; }
+    .event-title { font-family:'Cinzel',serif; font-size:1.15rem; font-weight:700; margin-bottom:10px; }
+    .event-venue { font-size:0.84rem; color:var(--text-muted); margin-top:auto; padding-top:12px; border-top:1px solid var(--border); }
+
+    /* ─── BRANCHES ─── */
+    .branches-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+    .branch-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden;
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .branch-card:hover { transform:translateY(-4px); box-shadow:0 16px 50px rgba(0,0,0,0.4); }
+    .branch-img { width:100%; height:240px; object-fit:cover; display:block; }
+    .branch-info { padding:28px; }
+    .branch-name { font-family:'Cinzel',serif; font-size:1.4rem; font-weight:700; margin-bottom:8px; }
+    .branch-addr { color:var(--text-muted); font-size:0.9rem; line-height:1.7; margin-bottom:18px; }
+    .branch-contact a { color:var(--gold); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .branch-tag {
+      display:inline-block; background:var(--gold-dim); border:1px solid var(--border);
+      border-radius:999px; padding:4px 14px; font-size:0.75rem; color:var(--gold-light);
+      letter-spacing:0.1em; margin-bottom:14px;
+    }
+
+    /* ─── JOIN CTA ─── */
+    .join-section {
+      background: url('1773519369148.jpg') center/cover no-repeat; position:relative; text-align:center;
+    }
+    .join-overlay { position:absolute; inset:0; background:rgba(8,8,16,0.82); }
+    .join-inner { position:relative; z-index:1; max-width:700px; margin:0 auto; }
+    .join-inner h2 { font-family:'Cinzel',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:700; margin-bottom:20px; }
+    .join-inner p { color:var(--text-muted); font-size:1.05rem; line-height:1.8; margin-bottom:36px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background:var(--surface); border-top:1px solid var(--border);
+      padding:60px 40px 36px; text-align:center;
+    }
+    .footer-logo { display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:24px; }
+    .footer-logo img { width:52px; height:52px; border-radius:50%; border:2px solid var(--gold); }
+    .footer-logo span { font-family:'Cinzel',serif; font-size:1rem; font-weight:700; color:var(--gold); }
+    .footer-links { display:flex; flex-wrap:wrap; gap:24px; justify-content:center; margin-bottom:32px; list-style:none; }
+    .footer-links a { color:var(--text-muted); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+    .footer-links a:hover { color:var(--gold); }
+    .footer-social { display:flex; gap:16px; justify-content:center; margin-bottom:32px; }
+    .social-btn {
+      width:42px; height:42px; border-radius:50%; border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--text-muted); font-size:1.1rem; text-decoration:none;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social-btn:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-3px); }
+    .footer-copy { color:var(--text-muted); font-size:0.82rem; }
+    .footer-copy a { color:var(--gold); text-decoration:none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width:768px) {
+      nav { padding:14px 20px; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .about-grid, .branches-grid { grid-template-columns:1fr; }
+      .about-img-accent { display:none; }
+      .gallery-grid { grid-template-columns:1fr 1fr; }
+      .gallery-item.tall { grid-row:span 1; }
+    }
+    @media (max-width:500px) {
+      .gallery-grid { grid-template-columns:1fr; }
+      .hero-btns { flex-direction:column; align-items:center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">
+      <img src="1773519099437.jpg" alt="Gathering of Eagles Logo" />
+      <span>Gathering<br>of Eagles</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#branches">Branches</a></li>
+    </ul>
+    <a href="#join" class="nav-cta">Join Us →</a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Botswana · Est. 2026</span>
+      <img class="hero-logo" src="1773519099437.jpg" alt="Church Logo" />
+      <h1>Gathering of Eagles</h1>
+      <p class="hero-tagline">"Where there is a body, eagles gather"</p>
+      <p class="hero-verse">Luke 17:37</p>
+      <div class="hero-divider"></div>
+      <p class="hero-theme">2026 Theme &nbsp;·&nbsp; <strong>The Year of the Passover Blood</strong></p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">🦅 Join a Service</a>
+        <a href="#branches" class="btn-ghost">Find a Branch →</a>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- THEME BANNER -->
+  <div class="theme-banner">
+    <div class="theme-banner-overlay"></div>
+    <div class="theme-inner">
+      <div class="theme-year">2026</div>
+      <h2 class="theme-title">The Year of the<br><span>Passover Blood</span></h2>
+      <p class="theme-sub">Seer Mandla Livelong Ministries &nbsp;·&nbsp; Gathering of Eagles</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-stack">
+          <img class="about-img-main" src="1773519369148.jpg" alt="Congregation in worship" />
+          <img class="about-img-accent" src="1773520083926.jpg" alt="Youth at service" />
+        </div>
+        <div class="about-text">
+          <p class="section-label">Who We Are</p>
+          <h2 class="section-title">A Spirit-Filled Community Across Botswana</h2>
+          <div class="section-divider"></div>
+          <p>Gathering of Eagles Church is a Holy Spirit-filled ministry located in Botswana, with branches in Maun and Gaborone. We are led by Seer Mandla Livelong and Pastor Sydney — a church on the go, preaching the uncompromising gospel of the Kingdom.</p>
+          <p>Our mandate is rooted in Luke 17:37 — wherever there is a spiritual body, eagles gather. We believe in prophetic ministry, deliverance, and preparing souls for His coming.</p>
+          <p>Whether you're seeking spiritual revival, a prophetic word, or simply a community of believers — you are welcome here. <em>Come home.</em></p>
+          <div class="about-stats">
+            <div class="stat-card"><div class="num">2</div><p>Branches</p></div>
+            <div class="stat-card"><div class="num">2</div><p>Services/Week</p></div>
+            <div class="stat-card"><div class="num">🦅</div><p>Eagles Gather</p></div>
+            <div class="stat-card"><div class="num">2026</div><p>Year of Passover Blood</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership" style="background:var(--surface);">
+    <div class="container">
+      <p class="section-label" style="text-align:center;">Our Leaders</p>
+      <h2 class="section-title" style="text-align:center;">Voices of the Ministry</h2>
+      <div class="section-divider" style="margin:0 auto 48px;"></div>
+      <div class="leaders-grid">
+
+        <div class="leader-card">
+          <img class="leader-img" src="1773519789226.jpg" alt="Seer Mandla Livelong" />
+          <div class="leader-info">
+            <p class="leader-role">Founder &amp; Apostolic Seer</p>
+            <h3 class="leader-name">Seer Mandla Livelong</h3>
+            <p class="leader-desc">A seasoned prophet and seer carrying a mandate of prophetic deliverance. Seer Mandla Livelong heads the Gathering of Eagles Maun branch and Seer Mandla Livelong Ministries, with a burning vision to prepare souls for the coming of the Lord.</p>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <img class="leader-img" src="1773519234358.jpg" alt="Pastor Sydney" style="object-position: top center;" />
+          <div class="leader-info">
+            <p class="leader-role">Pastor — Gaborone Branch</p>
+            <h3 class="leader-name">Pastor Sydney</h3>
+            <p class="leader-desc">Leading the Gaborone Gathering of Eagles Church with fire and passion, Pastor Sydney shepherds the congregation with prayer, the Word, and a heart for revival. Services are held at Latros Toddlers Academy, behind Batlokwa Center and Border Gate Mall.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services-bg">
+    <div class="container">
+      <p class="section-label">Come Worship With Us</p>
+      <h2 class="section-title">Service Times</h2>
+      <div class="section-divider"></div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <span class="service-icon">🌅</span>
+          <h3 class="service-name">Sunday Service</h3>
+          <p class="service-time">Sundays · 10:00 AM</p>
+          <p class="service-desc">Our main weekly gathering. Expect powerful worship, prophetic ministry, and the preaching of the Word. All branches active simultaneously.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🔥</span>
+          <h3 class="service-name">Thursday Prophetic Service</h3>
+          <p class="service-time">Thursdays · 6:00 PM – 9:00 PM</p>
+          <p class="service-desc">A midweek prophetic fire service hosted at the Maun branch. Come for spiritual renewal, deliverance, and a fresh prophetic word.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🙏</span>
+          <h3 class="service-name">Thanksgiving Service</h3>
+          <p class="service-time">Special Occasions</p>
+          <p class="service-desc">Periodic thanksgiving services where the congregation gathers to celebrate God's faithfulness and testimonies of breakthrough.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">✨</span>
+          <h3 class="service-name">Restoration Sunday</h3>
+          <p class="service-time">Special Sundays</p>
+          <p class="service-desc">A special service focused on healing, restoration, and prophetic impartation. Watch out for announcements on our social media pages.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <p class="section-label">Life at Eagles</p>
+      <h2 class="section-title">Gallery</h2>
+      <div class="section-divider"></div>
+      <div class="gallery-grid">
+
+        <div class="gallery-item tall">
+          <img src="1773519369148.jpg" alt="Congregation worship" />
+          <div class="gallery-overlay"><p class="gallery-caption">Maun Sunday Service</p></div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="1773520633159.jpg" alt="Sunday service full congregation" style="height:220px;" />
+          <div class="gallery-overlay"><p class="gallery-caption">Full House — Maun 2025</p></div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="1773519422183.jpg" alt="Congregation worshipping" style="height:220px;" />
+          <div class="gallery-overlay"><p class="gallery-caption">Spirit-Filled Worship</p></div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="1773520266158.jpg" alt="Praise team singing" style="height:220px;" />
+          <div class="gallery-overlay"><p class="gallery-caption">Praise Team — Maun</p></div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="1773519680213.jpg" alt="Drummer in service" style="height:220px;" />
+          <div class="gallery-overlay"><p class="gallery-caption">Worship Band</p></div>
+        </div>
+
+        <div class="gallery-item tall">
+          <img src="1773520083926.jpg" alt="Youth in prayer" />
+          <div class="gallery-overlay"><p class="gallery-caption">Youth in Prayer</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section id="events" style="background:var(--surface);">
+    <div class="container">
+      <p class="section-label">What's On</p>
+      <h2 class="section-title">Upcoming Services &amp; Events</h2>
+      <div class="section-divider"></div>
+      <div class="events-grid">
+
+        <div class="event-card">
+          <img class="event-img" src="1773519234358.jpg" alt="Sunday Service" />
+          <div class="event-body">
+            <p class="event-date">Every Sunday · 10:00 AM</p>
+            <h3 class="event-title">Sunday Service — Gaborone</h3>
+            <p class="event-venue">📍 Latros Toddlers Academy, Behind Batlokwa Center &amp; Border Gate Mall<br><br>📞 77 398 136 / 73 311 469</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <img class="event-img" src="1773519789226.jpg" alt="Prophetic Service" />
+          <div class="event-body">
+            <p class="event-date">Every Thursday · 6:00 PM</p>
+            <h3 class="event-title">Prophetic Service — Maun</h3>
+            <p class="event-venue">📍 Gathering of Eagles Maun, Boseja Route 9 Behind Youngstars Playground<br><br>📞 +267 71 550 111 / +267 72 535 726</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <img class="event-img" src="1773519228973.jpg" alt="Thanksgiving" />
+          <div class="event-body">
+            <p class="event-date">Special Services</p>
+            <h3 class="event-title">Thanksgiving &amp; Special Services</h3>
+            <p class="event-venue">📍 Both Branches — Follow us on Facebook: <strong>Gathering of Eagles Maun Branch</strong><br><br>#gatheringofeagles #seermandlalivelong</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section id="branches">
+    <div class="container">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Our Branches</h2>
+      <div class="section-divider"></div>
+      <div class="branches-grid">
+
+        <div class="branch-card">
+          <img class="branch-img" src="1773519369148.jpg" alt="Maun Branch" />
+          <div class="branch-info">
+            <span class="branch-tag">Maun Branch</span>
+            <h3 class="branch-name">Gathering of Eagles — Maun</h3>
+            <p class="branch-addr">📍 Boseja Route 9, Behind Youngstars Playground<br>Maun, Ngamiland South District, Botswana</p>
+            <p class="branch-addr"><strong>Services:</strong><br>
+              Sunday: 10:00 AM<br>
+              Thursday: 6:00 PM – 9:00 PM
+            </p>
+            <div class="branch-contact">
+              <a href="tel:+26771550111">📞 +267 71 550 111 / +267 72 535 726</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <img class="branch-img" src="1773519228973.jpg" alt="Gaborone Branch" />
+          <div class="branch-info">
+            <span class="branch-tag">Gaborone Branch</span>
+            <h3 class="branch-name">Gathering of Eagles — Gaborone</h3>
+            <p class="branch-addr">📍 Latros Toddlers Academy<br>Behind Batlokwa Center &amp; Border Gate Mall<br>Gaborone, Botswana</p>
+            <p class="branch-addr"><strong>Services:</strong><br>
+              Sunday: 10:00 AM
+            </p>
+            <div class="branch-contact">
+              <a href="tel:+26777398136">📞 +267 77 398 136 / +267 75 997 683</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- Map link -->
+      <div style="text-align:center;margin-top:48px;">
+        <a href="location.html" class="btn-primary">🗺️ View Map &amp; Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN CTA -->
+  <section class="join-section" id="join">
+    <div class="join-overlay"></div>
+    <div class="join-inner">
+      <p class="section-label" style="color:var(--gold);">You Are Welcome</p>
+      <h2>Come and Join Us</h2>
+      <p>Whether you are new in faith or a seasoned believer, the Gathering of Eagles is your home. We are a church on the go — preaching the gospel of the Kingdom, preparing souls for His coming.</p>
+      <div class="hero-btns">
+        <a href="tel:+26771550111" class="btn-primary">📞 Contact Maun Branch</a>
+        <a href="tel:+26777398136" class="btn-ghost">📞 Contact Gaborone Branch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img src="1773519099437.jpg" alt="Logo" />
+      <span>Gathering of Eagles Church</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#branches">Branches</a></li>
+      <li><a href="location.html">Find Us</a></li>
+    </ul>
+    <div class="footer-social">
+      <a href="https://www.facebook.com" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener">f</a>
+      <a href="https://www.instagram.com" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener">ig</a>
+    </div>
+    <p class="footer-copy">
+      &copy; 2026 Gathering of Eagles Church · Botswana<br>
+      <span style="font-style:italic;color:rgba(201,168,76,0.5);">Luke 17:37 — "Where there is a body, eagles gather"</span>
+    </p>
+  </footer>
+
+  <script>
+    // Smooth mobile menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '70px';
+      navLinks.style.right = '20px';
+      navLinks.style.background = 'rgba(8,8,16,0.97)';
+      navLinks.style.border = '1px solid rgba(201,168,76,0.2)';
+      navLinks.style.borderRadius = '12px';
+      navLinks.style.padding = '16px 24px';
+      navLinks.style.gap = '16px';
+    });
+
+    // Intersection Observer for fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity=1; e.target.style.transform='translateY(0)'; } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.leader-card,.service-card,.gallery-item,.event-card,.branch-card,.stat-card').forEach(el => {
+      el.style.opacity = 0; el.style.transform = 'translateY(28px)'; el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
